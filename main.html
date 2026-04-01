@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Meet Patel · Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#06060e;--s1:#0d0d1f;--s2:#13132a;
+  --acc:#00f5c4;--acc2:#7b5ea7;--acc3:#ff6b6b;
+  --text:#eeeeff;--muted:#6b6b99;
+  --border:rgba(255,255,255,0.07);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;overflow-x:hidden;min-height:100vh}
+
+#glow{position:fixed;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(0,245,196,0.06) 0%,transparent 70%);pointer-events:none;transform:translate(-50%,-50%);transition:left 0.15s ease,top 0.15s ease;z-index:0;top:0;left:0}
+
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,245,196,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,196,0.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 2.5rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);background:rgba(6,6,14,0.85);backdrop-filter:blur(20px)}
+.logo{font-family:'Space Mono',monospace;font-size:0.95rem;color:var(--acc);letter-spacing:0.08em}
+.logo span{color:var(--muted)}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;transition:color 0.3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--acc);transform:scaleX(0);transition:transform 0.3s;transform-origin:left}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{font-family:'Space Mono',monospace;font-size:12px;color:var(--bg);background:var(--acc);padding:0.5rem 1.2rem;border-radius:4px;cursor:pointer;border:none;transition:transform 0.2s,box-shadow 0.2s;box-shadow:0 0 20px rgba(0,245,196,0.3)}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(0,245,196,0.5)}
+
+section{position:relative;z-index:1;padding:6rem 2.5rem;max-width:960px;margin:0 auto}
+
+.hero{padding-top:8rem;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.badge{display:inline-flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;font-size:11px;color:var(--acc);border:1px solid rgba(0,245,196,0.3);padding:5px 14px;border-radius:3px;letter-spacing:0.1em;margin-bottom:2rem;animation:fadeUp 0.8s ease forwards}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--acc);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(0,245,196,0.5)}50%{box-shadow:0 0 0 8px rgba(0,245,196,0)}}
+
+.hero-name{font-family:'Space Mono',monospace;font-size:clamp(2.5rem,7vw,5rem);font-weight:700;line-height:1;letter-spacing:-0.03em;margin-bottom:0.3rem;animation:fadeUp 0.9s ease forwards;opacity:0;animation-delay:0.1s}
+.hero-name .acc{color:var(--acc)}
+.hero-role{font-size:clamp(1rem,3vw,1.4rem);color:var(--muted);font-weight:300;margin-bottom:1.5rem;animation:fadeUp 0.9s ease forwards;opacity:0;animation-delay:0.2s}
+.hero-desc{max-width:560px;color:rgba(238,238,255,0.6);font-size:15px;line-height:1.8;font-weight:300;margin-bottom:2.5rem;animation:fadeUp 0.9s ease forwards;opacity:0;animation-delay:0.3s}
+
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp 0.9s ease forwards;opacity:0;animation-delay:0.4s}
+.btn-main{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:var(--bg);padding:0.75rem 1.6rem;border-radius:4px;text-decoration:none;font-family:'Space Mono',monospace;font-size:12px;font-weight:700;letter-spacing:0.05em;transition:transform 0.25s,box-shadow 0.25s;box-shadow:0 0 25px rgba(0,245,196,0.25)}
+.btn-main:hover{transform:translateY(-3px);box-shadow:0 0 40px rgba(0,245,196,0.45)}
+.btn-out{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--text);padding:0.75rem 1.6rem;border-radius:4px;text-decoration:none;font-family:'Space Mono',monospace;font-size:12px;font-weight:700;letter-spacing:0.05em;border:1px solid var(--border);transition:border-color 0.3s,transform 0.25s}
+.btn-out:hover{border-color:rgba(255,255,255,0.3);transform:translateY(-3px)}
+
+.stats-row{display:flex;gap:2.5rem;margin-top:4rem;padding-top:2.5rem;border-top:1px solid var(--border);flex-wrap:wrap;animation:fadeUp 0.9s ease forwards;opacity:0;animation-delay:0.5s}
+.stat{text-align:left}
+.stat-n{font-family:'Space Mono',monospace;font-size:2rem;font-weight:700;color:var(--acc)}
+.stat-l{font-size:11px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-top:4px}
+
+.scroll-hint{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:3rem;animation:fadeUp 1s ease forwards;opacity:0;animation-delay:0.8s}
+.scroll-hint span{font-size:10px;color:var(--muted);letter-spacing:0.15em;text-transform:uppercase}
+.scroll-line{width:1px;height:40px;background:linear-gradient(var(--acc),transparent);animation:scrollDrop 2s ease-in-out infinite}
+@keyframes scrollDrop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(0);transform-origin:bottom}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+.s-label{font-family:'Space Mono',monospace;font-size:11px;color:var(--acc);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.6rem}
+.s-title{font-family:'Space Mono',monospace;font-size:clamp(1.6rem,4vw,2.2rem);font-weight:700;margin-bottom:0.5rem;letter-spacing:-0.02em}
+.s-sub{color:var(--muted);font-size:14px;margin-bottom:3rem;font-weight:300}
+
+.ticker-wrap{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1rem 0;margin-bottom:3rem}
+.ticker{display:flex;gap:2rem;animation:ticker 20s linear infinite;width:max-content}
+.ticker:hover{animation-play-state:paused}
+.t-item{display:flex;align-items:center;gap:8px;white-space:nowrap;font-family:'Space Mono',monospace;font-size:12px;color:var(--muted);letter-spacing:0.05em}
+.t-dot{width:5px;height:5px;border-radius:50%;background:var(--acc);flex-shrink:0}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1px;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.sk-card{background:var(--s1);padding:1.4rem 1.6rem;transition:background 0.3s;cursor:default;border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
+.sk-card:hover{background:var(--s2)}
+.sk-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.75rem}
+.sk-cat{font-family:'Space Mono',monospace;font-size:10px;color:var(--acc);letter-spacing:0.1em;text-transform:uppercase}
+.sk-icon{font-size:20px}
+.sk-name{font-size:15px;font-weight:500;margin-bottom:0.6rem}
+.sk-tags{display:flex;flex-wrap:wrap;gap:5px}
+.sk-tag{font-size:11px;font-family:'Space Mono',monospace;color:var(--muted);background:rgba(255,255,255,0.04);border:1px solid var(--border);padding:2px 8px;border-radius:3px}
+
+.proj-grid{display:flex;flex-direction:column;gap:1.5rem}
+.proj-card{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:2rem;position:relative;overflow:hidden;transition:transform 0.3s,border-color 0.3s}
+.proj-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,245,196,0.04),transparent);opacity:0;transition:opacity 0.3s}
+.proj-card:hover{transform:translateY(-4px);border-color:rgba(0,245,196,0.2)}
+.proj-card:hover::before{opacity:1}
+.proj-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.5rem}
+.proj-num{font-family:'Space Mono',monospace;font-size:11px;color:rgba(0,245,196,0.4);letter-spacing:0.08em}
+.proj-date{font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);background:rgba(255,255,255,0.05);padding:3px 10px;border-radius:20px}
+.proj-title{font-family:'Space Mono',monospace;font-size:1.1rem;font-weight:700;margin-bottom:0.75rem}
+.proj-desc{font-size:13.5px;color:rgba(238,238,255,0.55);margin-bottom:1.2rem;line-height:1.7;font-weight:300}
+.proj-hits{list-style:none;display:flex;flex-direction:column;gap:6px;margin-bottom:1.2rem}
+.proj-hits li{font-size:13px;color:rgba(238,238,255,0.6);display:flex;gap:10px;align-items:flex-start}
+.proj-hits li::before{content:'›';color:var(--acc);font-size:16px;flex-shrink:0;line-height:1.2}
+.proj-stack{display:flex;gap:6px;flex-wrap:wrap}
+.p-tag{font-family:'Space Mono',monospace;font-size:10px;color:var(--acc);background:rgba(0,245,196,0.08);border:1px solid rgba(0,245,196,0.2);padding:3px 10px;border-radius:3px;letter-spacing:0.04em}
+
+.exp-wrap{position:relative;padding-left:2rem}
+.exp-wrap::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(var(--acc),var(--acc2),transparent)}
+.exp-node{position:absolute;left:-4px;top:0;width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px rgba(0,245,196,0.6)}
+.exp-card{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:1.8rem;transition:border-color 0.3s}
+.exp-card:hover{border-color:rgba(0,245,196,0.2)}
+.exp-role{font-family:'Space Mono',monospace;font-size:1rem;font-weight:700;margin-bottom:4px;color:var(--text)}
+.exp-meta{font-size:12px;color:var(--muted);margin-bottom:1.2rem;font-family:'Space Mono',monospace;letter-spacing:0.04em}
+.exp-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.exp-list li{font-size:13.5px;color:rgba(238,238,255,0.55);display:flex;gap:10px;align-items:flex-start;font-weight:300}
+.exp-list li::before{content:'//';color:var(--acc);font-family:'Space Mono',monospace;font-size:11px;flex-shrink:0;margin-top:2px;opacity:0.7}
+
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}
+.cert-card{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:1.3rem;position:relative;overflow:hidden;transition:transform 0.3s,border-color 0.3s}
+.cert-card:hover{transform:translateY(-3px);border-color:rgba(123,94,167,0.4)}
+.cert-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--acc2),var(--acc));opacity:0;transition:opacity 0.3s}
+.cert-card:hover::after{opacity:1}
+.cert-issuer{font-family:'Space Mono',monospace;font-size:10px;color:var(--acc2);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px}
+.cert-name{font-size:13px;font-weight:500;color:var(--text);line-height:1.4;margin-bottom:6px}
+.cert-date{font-size:11px;color:var(--muted)}
+
+.contact-inner{background:var(--s1);border:1px solid var(--border);border-radius:16px;padding:3rem 2.5rem;text-align:center;position:relative;overflow:hidden}
+.contact-inner::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(0,245,196,0.06),transparent 70%);pointer-events:none}
+.contact-inner h3{font-family:'Space Mono',monospace;font-size:clamp(1.5rem,4vw,2rem);font-weight:700;margin-bottom:0.75rem}
+.contact-inner p{color:var(--muted);font-size:14px;margin-bottom:2rem;font-weight:300}
+.contact-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+.c-link{display:flex;align-items:center;gap:8px;background:var(--s2);color:var(--text);text-decoration:none;padding:0.65rem 1.3rem;border-radius:6px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.06em;border:1px solid var(--border);transition:border-color 0.3s,transform 0.25s,box-shadow 0.25s}
+.c-link:hover{border-color:rgba(0,245,196,0.35);transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,245,196,0.1)}
+.c-link svg{width:14px;height:14px;fill:var(--muted);flex-shrink:0}
+
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+footer{text-align:center;padding:2.5rem;color:var(--muted);font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.08em;border-top:1px solid var(--border);position:relative;z-index:1}
+
+@media(max-width:600px){
+  nav{padding:1rem 1.2rem}
+  .nav-links{display:none}
+  section{padding:4rem 1.2rem}
+  .hero{padding-top:6rem}
+  .stats-row{gap:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<div id="glow"></div>
+
+<nav>
+  <span class="logo">meet<span>.</span>patel</span>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Exp</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">HIRE ME →</button>
+</nav>
+
+<section class="hero">
+  <div class="badge"><span class="pulse"></span>OPEN TO OPPORTUNITIES</div>
+  <div class="hero-name">Meet<br><span class="acc">Patel.</span></div>
+  <div class="hero-role">Data Analyst · BI Engineer · GenAI Enthusiast</div>
+  <p class="hero-desc">I transform raw, messy data into clear strategic narratives — using SQL, Python, Power BI, and Generative AI. Based in Bangalore, ready to work anywhere.</p>
+  <div class="hero-btns">
+    <a href="#projects" class="btn-main">VIEW PROJECTS →</a>
+    <a href="#contact" class="btn-out">GET IN TOUCH</a>
+  </div>
+  <div class="stats-row">
+    <div class="stat"><div class="stat-n">10K+</div><div class="stat-l">Records Analysed</div></div>
+    <div class="stat"><div class="stat-n">30%</div><div class="stat-l">Reporting Reduced</div></div>
+    <div class="stat"><div class="stat-n">99%</div><div class="stat-l">Data Accuracy</div></div>
+    <div class="stat"><div class="stat-n">4</div><div class="stat-l">Certifications</div></div>
+  </div>
+  <div class="scroll-hint"><span>SCROLL</span><div class="scroll-line"></div></div>
+</section>
+
+<section id="skills" style="padding-top:4rem">
+  <div class="reveal">
+    <p class="s-label">// What I work with</p>
+    <h2 class="s-title">Core Skills</h2>
+    <p class="s-sub">End-to-end analytics — from raw pipelines to boardroom-ready insights.</p>
+  </div>
+  <div class="ticker-wrap reveal">
+    <div class="ticker" id="tick"></div>
+  </div>
+  <div class="skills-grid reveal">
+    <div class="sk-card">
+      <div class="sk-top"><span class="sk-cat">Programming</span><span class="sk-icon">🐍</span></div>
+      <div class="sk-name">Python</div>
+      <div class="sk-tags"><span class="sk-tag">Pandas</span><span class="sk-tag">NumPy</span><span class="sk-tag">Matplotlib</span><span class="sk-tag">Seaborn</span></div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-top"><span class="sk-cat">Querying</span><span class="sk-icon">🗄</span></div>
+      <div class="sk-name">SQL</div>
+      <div class="sk-tags"><span class="sk-tag">Joins</span><span class="sk-tag">CTEs</span><span class="sk-tag">Window Fn</span><span class="sk-tag">Optimisation</span></div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-top"><span class="sk-cat">Business Intelligence</span><span class="sk-icon">📊</span></div>
+      <div class="sk-name">Power BI</div>
+      <div class="sk-tags"><span class="sk-tag">DAX</span><span class="sk-tag">Power Query</span><span class="sk-tag">Data Modelling</span></div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-top"><span class="sk-cat">Generative AI</span><span class="sk-icon">🤖</span></div>
+      <div class="sk-name">LLM & Automation</div>
+      <div class="sk-tags"><span class="sk-tag">ChatGPT API</span><span class="sk-tag">LangChain</span><span class="sk-tag">Prompt Eng.</span></div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-top"><span class="sk-cat">Data Engineering</span><span class="sk-icon">🔄</span></div>
+      <div class="sk-name">ETL & Pipelines</div>
+      <div class="sk-tags"><span class="sk-tag">Power Query</span><span class="sk-tag">Data Cleaning</span><span class="sk-tag">JSON/CSV</span></div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-top"><span class="sk-cat">Soft Skills</span><span class="sk-icon">💬</span></div>
+      <div class="sk-name">Data Storytelling</div>
+      <div class="sk-tags"><span class="sk-tag">Stakeholders</span><span class="sk-tag">KPIs</span><span class="sk-tag">Narratives</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="reveal">
+    <p class="s-label">// What I've built</p>
+    <h2 class="s-title">Featured Projects</h2>
+    <p class="s-sub">Real analytics. Real numbers. Real impact.</p>
+  </div>
+  <div class="proj-grid">
+    <div class="proj-card reveal">
+      <div class="proj-header">
+        <span class="proj-num">PROJECT_01</span>
+        <span class="proj-date">March 2025</span>
+      </div>
+      <div class="proj-title">Maven Sales Data Analysis</div>
+      <p class="proj-desc">Deep-dived into 10,000+ sales transactions to uncover revenue trends, regional gaps, and customer behaviour — then made it interactive.</p>
+      <ul class="proj-hits">
+        <li>Interactive Power BI dashboard tracking profit margins and sales growth KPIs</li>
+        <li>DAX-powered dynamic calculations cut data prep time by 25%</li>
+        <li>Complex SQL with joins, subqueries, and window functions across 10K+ rows</li>
+      </ul>
+      <div class="proj-stack"><span class="p-tag">POWER BI</span><span class="p-tag">DAX</span><span class="p-tag">SQL</span><span class="p-tag">DATA MODELLING</span></div>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-header">
+        <span class="proj-num">PROJECT_02</span>
+        <span class="proj-date">Oct 2025</span>
+      </div>
+      <div class="proj-title">X (Twitter) Engagement Analysis</div>
+      <p class="proj-desc">Built a dynamic dashboard revealing weekly tweet patterns, content performance, and audience engagement depth — with interactive visual layers.</p>
+      <ul class="proj-hits">
+        <li>Media performance comparison and top URL click ranking visuals</li>
+        <li>Blended engagement mapping to track user interaction depth</li>
+        <li>Trend modelling and insight automation from structured social data</li>
+      </ul>
+      <div class="proj-stack"><span class="p-tag">POWER BI</span><span class="p-tag">SOCIAL ANALYTICS</span><span class="p-tag">DATA VIZ</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="reveal">
+    <p class="s-label">// Where I've worked</p>
+    <h2 class="s-title">Experience</h2>
+    <p class="s-sub">Real-world analytics on production data.</p>
+  </div>
+  <div class="exp-wrap reveal">
+    <div class="exp-node"></div>
+    <div class="exp-card">
+      <div class="exp-role">Power BI Intern</div>
+      <div class="exp-meta">JAN 2025 – MAY 2025 · INTERNSHIP</div>
+      <ul class="exp-list">
+        <li>Developed SQL queries to extract and clean data from multiple sources at 99% accuracy</li>
+        <li>Performed ETL using Power Query across large datasets at 99% accuracy</li>
+        <li>Automated data workflows with Python scripts — reduced manual reporting by 30%</li>
+        <li>Built custom DAX measures and reusable data models for future projects</li>
+        <li>Used Generative AI to summarise analytical insights and automate data narratives</li>
+        <li>Partnered with stakeholders to deliver KPI-based recommendations</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="reveal">
+    <p class="s-label">// Credentials</p>
+    <h2 class="s-title">Certifications</h2>
+    <p class="s-sub">Verified learning from IBM, PwC, Microsoft, and TATA.</p>
+  </div>
+  <div class="certs-grid reveal">
+    <div class="cert-card">
+      <div class="cert-issuer">IBM · Coursera</div>
+      <div class="cert-name">Python for Data Science, AI & Development</div>
+      <div class="cert-date">October 2024</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-issuer">PwC Switzerland · Forage</div>
+      <div class="cert-name">Power BI Job Simulation</div>
+      <div class="cert-date">January 2025</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-issuer">Microsoft · Udemy</div>
+      <div class="cert-name">Power BI for Business Intelligence</div>
+      <div class="cert-date">January 2025</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-issuer">TATA · Forage</div>
+      <div class="cert-name">Data Analysis with GenAI</div>
+      <div class="cert-date">May 2025</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-inner reveal">
+    <h3>Let's build something<br>with data.</h3>
+    <p>Open to full-time roles, internships, and freelance analytics projects.</p>
+    <div class="contact-links">
+      <a href="mailto:pmeet999861@gmail.com" class="c-link">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>EMAIL
+      </a>
+      <a href=" https://www.linkedin.com/in/meet-patel-4853b8307/" class="c-link" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>LINKEDIN
+      </a>
+      <a href="https://github.com/Meet-Patel86" class="c-link" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>GITHUB
+      </a>
+      <a href="tel:+918849550898" class="c-link">
+        <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>CALL
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2025 · MEET PATEL · DATA ANALYST · BANGALORE, INDIA</footer>
+
+<script>
+const glow = document.getElementById('glow');
+document.addEventListener('mousemove', e => {
+  glow.style.left = e.clientX + 'px';
+  glow.style.top = e.clientY + 'px';
+});
+
+const items = ['Python','SQL','Power BI','DAX','Pandas','NumPy','LangChain','ETL','ChatGPT API','Tableau','Data Modelling','Power Query','Seaborn','Prompt Engineering','IBM Cognos'];
+const tick = document.getElementById('tick');
+const doubled = [...items,...items];
+doubled.forEach(t => {
+  const d = document.createElement('span');
+  d.className = 't-item';
+  d.innerHTML = '<span class="t-dot"></span>' + t;
+  tick.appendChild(d);
+});
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if(e.isIntersecting){
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+    }
+  });
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
